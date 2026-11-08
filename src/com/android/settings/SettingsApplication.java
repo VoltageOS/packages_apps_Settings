@@ -79,6 +79,10 @@ public class SettingsApplication extends Application {
     public void onCreate() {
         super.onCreate();
 
+        if (android.os.Process.isIsolated()) {
+            return;
+        }
+
         // Force all loadLabel() calls to sanitize package labels
         PackageItemInfo.forceSafeLabels();
 

@@ -15607,4 +15607,208 @@
     <!-- Search keywords for Human interface device access setting -->
     <string name="keywords_access_hid">hid, human, access, device</string>
     <!-- Access HID end -->
+    <!-- Tracker shield -->
+    <string name="tracker_shield_action_clear_summary">Deletes the local tracker history for this app</string>
+    <string name="app_watch_no_changes">No changes recorded yet. This page fills in when the app is updated.</string>
+    <string name="app_watch_component_exported">exported</string>
+    <string name="app_watch_component_not_exported">not exported</string>
+    <string name="app_watch_no_components">This app declares no components.</string>
+    <string name="tracker_app_component_kind_other">other</string>
+    <string name="tracker_app_component_header">%1$s \u00b7 %2$s</string>
+    <string name="app_watch_signer">Signing certificate</string>
+    <string name="app_watch_signer_summary">SHA-256 %1$s</string>
+    <string name="app_watch_signer_summary_lineage">SHA-256 %1$s, plus %2$d earlier in the lineage</string>
+    <string name="app_watch_signer_unknown">Not recorded</string>
+    <string name="app_watch_installer">Installed by</string>
+    <string name="app_watch_installer_sideloaded">Sideloaded, no installer recorded</string>
+    <string name="app_watch_snapshots_summary">%1$d, newest seen %2$s</string>
+    <string name="app_watch_never_snapshotted">This app has no App Watch record yet.</string>
+    <string name="app_watch_perm_added">Permission added</string>
+    <string name="app_watch_perm_removed">Permission removed</string>
+    <string name="app_watch_grant_changed">Permission grant changed</string>
+    <string name="app_watch_signer_changed">Signing key changed</string>
+    <string name="app_watch_signer_rotated">Signing key rotated</string>
+    <string name="app_watch_installer_changed">Installer changed</string>
+    <string name="app_watch_component_added">Component added</string>
+    <string name="app_watch_component_removed">Component removed</string>
+    <string name="app_watch_component_export_changed">Component export changed</string>
+    <string name="app_watch_component_permission">Component permission changed</string>
+    <string name="app_watch_tracker_added">Tracker added</string>
+    <string name="app_watch_tracker_removed">Tracker removed</string>
+    <string name="app_watch_reinstall">Reinstalled</string>
+    <string name="tracker_shield_unknown_tracker">Unnamed tracker</string>
+    <string name="tracker_shield_unknown_time">unknown time</string>
+    <string name="tracker_shield_perm_camera">Camera</string>
+    <string name="tracker_shield_perm_microphone">Microphone</string>
+    <string name="tracker_shield_perm_location">Location</string>
+    <string name="tracker_shield_perm_contacts">Contacts</string>
+    <string name="tracker_shield_perm_call_log">Call log</string>
+    <string name="tracker_shield_perm_phone">Phone</string>
+    <string name="tracker_shield_perm_sms">SMS</string>
+    <string name="tracker_shield_perm_body_sensors">Body sensors</string>
+    <string name="tracker_shield_perm_calendar">Calendar</string>
+    <string name="tracker_shield_perm_notifications">Notifications</string>
+    <string name="tracker_shield_perm_photos">Photos</string>
+    <string name="tracker_shield_perm_nearby">Nearby devices</string>
+    <string name="tracker_shield_perm_phone_state">Phone state</string>
+    <string name="tracker_shield_perm_activity">Physical activity</string>
+    <string name="tracker_shield_perm_background_location">Background location</string>
+
+    <!-- Voltage Privacy hub -->
+    <string name="privacy_home_title">App privacy</string>
+    <string name="privacy_home_entry_summary">Tracker lookups, app changes and sensitive access</string>
+    <string name="privacy_home_entry_title">App privacy</string>
+    <string name="privacy_home_entry_keywords">tracker, trackers, tracker shield, app watch, lookups, blocked, privacy, network</string>
+    <string name="privacy_home_status_blocking">Blocking is on</string>
+    <string name="privacy_home_status_observing">Blocking is off</string>
+    <string name="privacy_home_status_off">Recording is off</string>
+    <string name="privacy_home_status_not_applied">Changes are not applied yet</string>
+    <string name="privacy_home_status_blocking_summary">Lookups to known trackers are refused.</string>
+    <string name="privacy_home_status_observing_summary">Trackers are recorded but not blocked.</string>
+    <string name="privacy_home_status_off_summary">Lookups are not recorded and nothing is blocked.</string>
+    <string name="privacy_home_status_not_applied_summary">The network service has not accepted the new policy.</string>
+    <string name="privacy_home_status_applying">Applying changes</string>
+    <string name="privacy_home_status_applying_summary">The network service is taking the new policy.</string>
+    <string name="privacy_home_status_unavailable">The tracker service is unavailable.</string>
+    <string name="privacy_home_action_turn_off">Turn off</string>
+    <string name="privacy_home_off_title">Turn off recording?</string>
+    <string name="privacy_home_off_message">Lookups stop being recorded and nothing is blocked. Recorded history stays on the device.</string>
+    <string name="privacy_home_protection">Protection</string>
+    <string name="privacy_home_mode_off">Off</string>
+    <string name="privacy_home_mode_record">Record only</string>
+    <string name="privacy_home_mode_block">Block</string>
+    <string name="privacy_home_mode_summary_off">Nothing is recorded and no lookup is refused.</string>
+    <string name="privacy_home_mode_summary_record">Tracker lookups are counted, nothing is refused.</string>
+    <string name="privacy_home_mode_summary_block">Tracker lookups are counted and refused before the name is resolved.</string>
+    <string name="privacy_home_period_7">7 days</string>
+    <string name="privacy_home_period_30">30 days</string>
+    <string name="privacy_home_period_90">90 days</string>
+    <string name="privacy_home_stats_observed">lookups, last %1$s days</string>
+    <string name="privacy_home_stats_blocked">of them blocked</string>
+    <string name="privacy_home_empty">No lookups recorded yet. They appear here as apps resolve names.</string>
+    <plurals name="privacy_home_chart_bucket">
+        <item quantity="one">%1$s: %2$s lookup, %3$s blocked</item>
+        <item quantity="other">%1$s: %2$s lookups, %3$s blocked</item>
+    </plurals>
+    <string name="privacy_home_chart_bucket_empty">%1$s: no lookups</string>
+    <plurals name="privacy_home_chart_week">
+        <item quantity="one">Week of %1$s: %2$s lookup, %3$s blocked</item>
+        <item quantity="other">Week of %1$s: %2$s lookups, %3$s blocked</item>
+    </plurals>
+    <string name="privacy_home_footer">Blocked at the system resolver. Apps that already hold a connection or have cached the name keep using it until the app restarts. After a device restart, nothing is blocked for the few seconds before the network service receives the policy.</string>
+    <string name="privacy_home_legend_blocked">Blocked</string>
+    <string name="privacy_home_chart_week_of">Week of %1$s</string>
+    <string name="privacy_home_chart_range">%1$s \u2013 %2$s</string>
+    <string name="privacy_home_chart_range_since">%1$s \u2013 %2$s \u00b7 Recording since %3$s</string>
+    <plurals name="privacy_home_chart_peak">
+        <item quantity="one">Peak: %1$s \u00b7 %2$s lookup</item>
+        <item quantity="other">Peak: %1$s \u00b7 %2$s lookups</item>
+    </plurals>
+    <string name="privacy_home_chart_talkback">Chart of the last %1$s days: %2$s lookups from %4$s apps to %5$s trackers, %3$s blocked. Blocking is %6$s.</string>
+    <string name="privacy_home_chart_talkback_on">on</string>
+    <string name="privacy_home_chart_talkback_off">off</string>
+    <string name="privacy_home_legend_recorded">Not blocked</string>
+    <plurals name="privacy_home_chart_too_early">
+        <item quantity="one">One day recorded so far. A chart appears after three days.</item>
+        <item quantity="other">%1$s days recorded so far. A chart appears after three days.</item>
+    </plurals>
+    <string name="privacy_home_chart_peak">Peak %1$s</string>
+    <plurals name="privacy_home_from_apps">
+        <item quantity="one">from %1$s app</item>
+        <item quantity="other">from %1$s apps</item>
+    </plurals>
+    <string name="privacy_home_filter_all">All</string>
+    <string name="privacy_home_filter_blocked">Blocked</string>
+    <string name="privacy_home_filter_changed">Changed</string>
+    <string name="privacy_home_filter_access">Access</string>
+    <plurals name="privacy_home_row_lookups">
+        <item quantity="one">%1$s lookup</item>
+        <item quantity="other">%1$s lookups</item>
+    </plurals>
+    <plurals name="privacy_home_row_blocked">
+        <item quantity="one">%1$s blocked lookup</item>
+        <item quantity="other">%1$s blocked lookups</item>
+    </plurals>
+    <plurals name="privacy_home_row_changed">
+        <item quantity="one">%1$s change \u00b7 newest %2$s</item>
+        <item quantity="other">%1$s changes \u00b7 newest %2$s</item>
+    </plurals>
+    <string name="privacy_home_list_all">Apps \u00b7 by lookups, %1$s days</string>
+    <string name="privacy_home_show_all_apps">Show all %1$s apps</string>
+    <string name="privacy_home_list_blocked">Apps \u00b7 by blocked lookups, %1$s days</string>
+    <string name="privacy_home_list_changed">Apps \u00b7 newest change first, %1$s days</string>
+    <string name="privacy_home_list_access">Apps \u00b7 by sensitive access, %1$s days</string>
+    <string name="privacy_home_no_blocked">No blocked lookups in this period.</string>
+    <string name="privacy_home_no_changed">No app changed in 30 days.</string>
+    <string name="privacy_home_no_access">No sensitive access in 7 days.</string>
+    <string name="privacy_home_no_lookups_row">no lookups recorded</string>
+
+    <!-- Voltage Privacy per-app page -->
+    <string name="tracker_app_trackers_subtitle">%1$s from %2$s, last 14 days</string>
+    <string name="tracker_app_partial_scan">The code scan for this app was incomplete, so embedded trackers may be missing.</string>
+    <string name="tracker_app_scan_pending">Scanning app code</string>
+    <plurals name="tracker_app_tracker_count">
+        <item quantity="one">%1$s tracker</item>
+        <item quantity="other">%1$s trackers</item>
+    </plurals>
+    <plurals name="tracker_app_row_history">
+        <item quantity="one">%1$s lookup, last seen %2$s</item>
+        <item quantity="other">%1$s lookups, last seen %2$s</item>
+    </plurals>
+    <string name="tracker_app_change_twice">changed twice</string>
+    <string name="tracker_app_state_granted">allowed</string>
+    <string name="tracker_app_state_denied">denied</string>
+    <plurals name="tracker_app_change_times">
+        <item quantity="one">changed once</item>
+        <item quantity="other">changed %1$s times</item>
+    </plurals>
+    <string name="tracker_app_changes_title">Recent changes</string>
+    <string name="tracker_app_signing_row">Signing and installer</string>
+    <string name="tracker_app_blocking_title">Blocking for this app</string>
+    <string name="tracker_app_profile_system">System setting</string>
+    <string name="tracker_app_profile_never">Never block</string>
+    <string name="tracker_app_profile_block">Block</string>
+    <string name="tracker_app_status_system">Blocking is on \u00b7 system setting</string>
+    <string name="tracker_app_status_app">Blocking is on \u00b7 this app</string>
+    <string name="tracker_app_status_never">Blocking is off for this app</string>
+    <string name="tracker_app_status_recording">Recording only</string>
+    <string name="tracker_app_status_off">Recording is off</string>
+    <string name="tracker_app_status_paused">Blocking paused for this app</string>
+    <string name="tracker_app_status_not_applied">Not applied yet</string>
+    <string name="tracker_app_status_applying">Applying changes</string>
+    <string name="tracker_app_stats_lookups">lookups, last 14 days</string>
+    <string name="tracker_app_stats_blocked">blocked</string>
+    <string name="tracker_app_stats_lag">Recent blocks appear within a minute</string>
+    <string name="tracker_app_recovery_title">Something not working?</string>
+    <string name="tracker_app_recovery_state">This app may stop working while its trackers are refused.</string>
+    <string name="tracker_app_pause_button">Pause blocking for 1 hour</string>
+    <string name="tracker_app_resume_button">Resume blocking</string>
+    <string name="tracker_app_paused_for">Paused for %1$s</string>
+    <plurals name="tracker_app_paused_minutes">
+        <item quantity="one">%1$s minute</item>
+        <item quantity="other">%1$s minutes</item>
+    </plurals>
+    <string name="tracker_app_restart_button">Restart the app</string>
+    <string name="tracker_app_trackers_title">Trackers</string>
+    <string name="tracker_app_row_state_blocking">Blocking</string>
+    <string name="tracker_app_row_state_allowed">Allowed</string>
+    <string name="tracker_app_row_state_recording">Not blocking (recording only)</string>
+    <string name="tracker_app_chip_declared">Declared in the app</string>
+    <string name="tracker_app_declared_header">Declared, not seen</string>
+    <string name="tracker_app_declared_only">Declared in the app \u00b7 no lookups recorded</string>
+    <string name="tracker_app_change_summary">%1$s on %2$s</string>
+    <string name="tracker_app_change_summary_state">%1$s on %2$s, now %3$s</string>
+    <string name="tracker_app_change_summary_relative">%1$s %2$s</string>
+    <string name="tracker_app_change_summary_relative_state">%1$s %2$s, now %3$s</string>
+    <string name="tracker_app_changes_see_all">See all %1$d changes</string>
+    <string name="tracker_app_details_title">Details</string>
+    <string name="tracker_app_details_version">Version and package</string>
+    <string name="tracker_app_details_version_summary">%1$s \u00b7 %2$s</string>
+    <string name="tracker_app_clear_row">Clear recorded history for this app</string>
+    <string name="tracker_app_components_row">Components \u00b7 %1$s</string>
+    <string name="tracker_app_no_network">No lookups recorded. This app may resolve on its own.</string>
+    <string name="tracker_app_no_permission">This app has no network permission.</string>
+    <string name="tracker_app_off">Recording is off, so nothing is observed for this app.</string>
+    <string name="tracker_app_clear_title">Clear history?</string>
+    <string name="tracker_app_clear_message">Deletes the recorded lookups and blocked lookups for this app. Nothing else changes.</string>
 </resources>

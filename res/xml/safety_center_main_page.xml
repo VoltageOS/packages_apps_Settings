@@ -64,6 +64,12 @@
             android:fragment="com.android.settings.safetycenter.ui.PrivacyControlsFragment"
             settings:controller="com.android.settings.safetycenter.ui.PrivacyControlsPreferenceController"/>
         <Preference
+            android:key="app_privacy"
+            android:title="@string/privacy_home_entry_title"
+            android:summary="@string/privacy_home_entry_summary"
+            android:fragment="com.android.settings.tracker.PrivacyHomeSettings"
+            settings:keywords="@string/privacy_home_entry_keywords" />
+        <Preference
             android:key="privacy_permissions_usage"
             android:summary="@string/permissions_usage_summary"
             android:title="@string/permissions_usage_title"
