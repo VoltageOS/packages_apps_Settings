@@ -724,4 +724,8 @@ When the screen is off, the torch can be enabled with one of the following key c
     <string name="face_enrolling_close_to_continue">Fold phone during setup</string>
     <string name="face_enrolling_close_to_continue_description">The phone must be folded to set up or use Face Unlock</string>
     <string name="face_enrolling_do_it_later">Do it later</string>
+
+    <!-- Custom volume panel -->
+    <string name="volume_panel_thin_bar_title">Compact volume bar</string>
+    <string name="volume_panel_thin_bar_summary">Show a thin volume bar first, tap it to expand the full volume panel</string>
 </resources>

@@ -139,6 +139,17 @@
             settings:keywords="@string/keywords_vibration"/>
     </com.android.settingslib.widget.UntitledPreferenceCategory>
 
+    <!-- Custom volume panel -->
+    <com.android.settingslib.widget.UntitledPreferenceCategory
+        android:key="volume_panel_thin_bar_category"
+        android:order="-145">
+        <com.voltage.support.preferences.SecureSettingSwitchPreference
+            android:key="volume_panel_thin_bar"
+            android:title="@string/volume_panel_thin_bar_title"
+            android:summary="@string/volume_panel_thin_bar_summary"
+            android:defaultValue="false"/>
+    </com.android.settingslib.widget.UntitledPreferenceCategory>
+
     <!-- Sound patterns category -->
     <PreferenceCategory
         android:key="sound_patterns_category"
