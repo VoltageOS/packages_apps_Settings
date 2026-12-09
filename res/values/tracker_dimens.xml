@@ -14,6 +14,27 @@
      limitations under the License.
 -->
 <resources>
-    <!-- Same corner as a preference card, kept local so it exists on every API level. -->
-    <dimen name="tracker_card_corner">20dp</dimen>
+    <dimen name="tracker_space_xs">4dp</dimen>
+    <dimen name="tracker_space_sm">8dp</dimen>
+    <dimen name="tracker_space_md">12dp</dimen>
+    <dimen name="tracker_space_lg">16dp</dimen>
+    <dimen name="tracker_space_xl">24dp</dimen>
+    <dimen name="tracker_space_2xl">32dp</dimen>
+
+    <dimen name="tracker_keyline_a">16dp</dimen>
+    <dimen name="tracker_keyline_b">32dp</dimen>
+
+    <dimen name="tracker_radius_card">24dp</dimen>
+    <dimen name="tracker_radius_nested_card">8dp</dimen>
+    <dimen name="tracker_card_corner">8dp</dimen>
+    <dimen name="tracker_radius_row_inner">4dp</dimen>
+    <dimen name="tracker_radius_chip">8dp</dimen>
+
+    <dimen name="tracker_segmented_min_height">40dp</dimen>
+    <dimen name="tracker_touch_target_min">48dp</dimen>
+    <dimen name="tracker_chip_height">32dp</dimen>
+    <dimen name="tracker_app_row_min_height">72dp</dimen>
+    <dimen name="tracker_app_icon_size">40dp</dimen>
+    <dimen name="tracker_progress_thickness">4dp</dimen>
+    <dimen name="tracker_outline_width">1dp</dimen>
 </resources>

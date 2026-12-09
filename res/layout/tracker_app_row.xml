@@ -16,15 +16,19 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
+    android:minHeight="@dimen/tracker_app_row_min_height"
+    android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:paddingTop="12dp"
-    android:paddingBottom="12dp">
+    android:paddingStart="@dimen/tracker_space_lg"
+    android:paddingEnd="@dimen/tracker_space_lg"
+    android:paddingTop="@dimen/tracker_space_md"
+    android:paddingBottom="@dimen/tracker_space_md">
 
     <ImageView
         android:id="@+id/app_row_icon"
-        android:layout_width="32dp"
-        android:layout_height="32dp"
-        android:layout_marginEnd="16dp"
+        android:layout_width="@dimen/tracker_app_icon_size"
+        android:layout_height="@dimen/tracker_app_icon_size"
+        android:layout_marginEnd="@dimen/tracker_space_lg"
         android:importantForAccessibility="no" />
 
     <LinearLayout
@@ -54,7 +58,7 @@
         <com.android.settings.tracker.TrackerShareBarView
             android:id="@+id/app_row_bar"
             android:layout_width="match_parent"
-            android:layout_height="4dp"
-            android:layout_marginTop="6dp" />
+            android:layout_height="@dimen/tracker_progress_thickness"
+            android:layout_marginTop="@dimen/tracker_space_sm" />
     </LinearLayout>
 </LinearLayout>

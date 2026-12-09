@@ -23,29 +23,20 @@
         android:layout="@layout/tracker_status" />
 
     <PreferenceCategory
-        android:key="protection"
+        android:key="activity"
         android:order="1"
-        android:title="@string/privacy_home_protection">
+        android:title="@string/privacy_home_activity">
 
-        <com.android.settings.tracker.TrackerModeSelectorPreference
-            android:key="mode"
+        <com.android.settings.tracker.TrackerChartPreference
+            android:key="chart"
             android:order="0"
-            android:persistent="false" />
+            android:layout="@layout/tracker_chart" />
     </PreferenceCategory>
-
-    <com.android.settings.tracker.TrackerStatsPreference
-        android:key="stats"
-        android:order="2"
-        android:layout="@layout/tracker_stats" />
-
-    <com.android.settings.tracker.TrackerChartPreference
-        android:key="chart"
-        android:order="3"
-        android:layout="@layout/tracker_chart" />
 
     <PreferenceCategory
         android:key="apps"
-        android:order="4">
+        android:order="2"
+        android:title="@string/privacy_home_apps_title">
 
         <com.android.settings.tracker.TrackerFilterPreference
             android:key="filter"
@@ -55,6 +46,6 @@
 
     <com.android.settingslib.widget.FooterPreference
         android:key="footer"
-        android:order="5" />
+        android:order="3" />
 
 </PreferenceScreen>

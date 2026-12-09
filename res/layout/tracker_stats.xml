@@ -17,8 +17,10 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:paddingTop="8dp"
-    android:paddingBottom="8dp">
+    android:paddingStart="@dimen/tracker_keyline_a"
+    android:paddingEnd="@dimen/tracker_keyline_a"
+    android:paddingTop="@dimen/tracker_space_sm"
+    android:paddingBottom="@dimen/tracker_space_sm">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -29,11 +31,11 @@
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="match_parent"
-        android:layout_marginEnd="8dp"
+        android:layout_marginEnd="@dimen/tracker_space_md"
         android:layout_weight="1"
         android:background="@drawable/tracker_stat_tile_background"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="@dimen/tracker_space_lg">
 
         <TextView
             android:id="@+id/stat_observed_value"
@@ -63,7 +65,7 @@
         android:layout_weight="1"
         android:background="@drawable/tracker_stat_tile_background"
         android:orientation="vertical"
-        android:padding="16dp">
+        android:padding="@dimen/tracker_space_lg">
 
         <TextView
             android:id="@+id/stat_blocked_value"

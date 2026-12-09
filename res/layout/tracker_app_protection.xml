@@ -19,12 +19,13 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:orientation="vertical"
-    android:paddingBottom="12dp">
+    android:paddingTop="@dimen/tracker_space_sm">
 
     <com.google.android.material.button.MaterialButtonToggleGroup
         android:id="@+id/protection_group"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
+        android:minHeight="@dimen/tracker_touch_target_min"
         android:theme="@style/Theme.Material3.DynamicColors.DayNight"
         app:selectionRequired="true"
         app:singleSelection="true">
@@ -33,58 +34,55 @@
             android:id="@+id/protection_system"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="2dp"
+            android:layout_height="match_parent"
             android:layout_weight="1"
-            android:maxLines="2"
-            android:minHeight="48dp"
-            android:paddingLeft="4dp"
-            android:paddingTop="6dp"
-            android:paddingRight="4dp"
-            android:paddingBottom="6dp"
-            android:singleLine="false"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:minHeight="@dimen/tracker_segmented_min_height"
+            android:paddingStart="@dimen/tracker_space_xs"
+            android:paddingEnd="@dimen/tracker_space_xs"
             android:text="@string/tracker_app_profile_system"
             android:textAllCaps="false"
             android:textColor="@color/tracker_toggle_text"
-            app:backgroundTint="@color/tracker_toggle_bg" />
+            android:textSize="14sp"
+            app:backgroundTint="@color/tracker_toggle_bg"
+            app:strokeWidth="@dimen/tracker_outline_width" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/protection_never"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="2dp"
+            android:layout_height="match_parent"
             android:layout_weight="1"
-            android:maxLines="2"
-            android:minHeight="48dp"
-            android:paddingLeft="4dp"
-            android:paddingTop="6dp"
-            android:paddingRight="4dp"
-            android:paddingBottom="6dp"
-            android:singleLine="false"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:minHeight="@dimen/tracker_segmented_min_height"
+            android:paddingStart="@dimen/tracker_space_xs"
+            android:paddingEnd="@dimen/tracker_space_xs"
             android:text="@string/tracker_app_profile_never"
             android:textAllCaps="false"
             android:textColor="@color/tracker_toggle_text"
-            app:backgroundTint="@color/tracker_toggle_bg" />
+            android:textSize="14sp"
+            app:backgroundTint="@color/tracker_toggle_bg"
+            app:strokeWidth="@dimen/tracker_outline_width" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/protection_block"
             style="@style/Widget.Material3.Button.OutlinedButton"
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginHorizontal="2dp"
+            android:layout_height="match_parent"
             android:layout_weight="1"
-            android:maxLines="2"
-            android:minHeight="48dp"
-            android:paddingLeft="4dp"
-            android:paddingTop="6dp"
-            android:paddingRight="4dp"
-            android:paddingBottom="6dp"
-            android:singleLine="false"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:minHeight="@dimen/tracker_segmented_min_height"
+            android:paddingStart="@dimen/tracker_space_xs"
+            android:paddingEnd="@dimen/tracker_space_xs"
             android:text="@string/tracker_app_profile_block"
             android:textAllCaps="false"
             android:textColor="@color/tracker_toggle_text"
-            app:backgroundTint="@color/tracker_toggle_bg" />
+            android:textSize="14sp"
+            app:backgroundTint="@color/tracker_toggle_bg"
+            app:strokeWidth="@dimen/tracker_outline_width" />
     </com.google.android.material.button.MaterialButtonToggleGroup>
 
     <LinearLayout
@@ -93,6 +91,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:paddingTop="6dp"
+        android:paddingBottom="@dimen/tracker_space_md"
         android:visibility="gone">
 
         <View

@@ -43,6 +43,11 @@ public class TrackerChartPreference extends Preference {
     private static final int[] BUTTON_IDS = {R.id.chart_period_7, R.id.chart_period_30,
             R.id.chart_period_90};
 
+    private CharSequence mObservedValue;
+    private CharSequence mObservedCaption;
+    private CharSequence mObservedSub;
+    private CharSequence mBlockedValue;
+    private CharSequence mBlockedCaption;
     private CharSequence mReadout;
     private CharSequence mHistory;
     private CharSequence mState;
@@ -64,6 +69,16 @@ public class TrackerChartPreference extends Preference {
         setLayoutResource(R.layout.tracker_chart);
         setSelectable(false);
         setPersistent(false);
+    }
+
+    public void setStats(CharSequence observedValue, CharSequence observedCaption,
+            CharSequence observedSub, CharSequence blockedValue, CharSequence blockedCaption) {
+        mObservedValue = observedValue;
+        mObservedCaption = observedCaption;
+        mObservedSub = observedSub;
+        mBlockedValue = blockedValue;
+        mBlockedCaption = blockedCaption;
+        notifyChanged();
     }
 
     public void setChartStyle(int style, float widthRatio, int todayIndex) {
@@ -108,23 +123,52 @@ public class TrackerChartPreference extends Preference {
     public void onBindViewHolder(PreferenceViewHolder holder) {
         super.onBindViewHolder(holder);
         bindPeriod(holder);
+        bindStatText(holder, R.id.stat_observed_value, mObservedValue);
+        bindStatText(holder, R.id.stat_observed_caption, mObservedCaption);
+        bindStatText(holder, R.id.stat_observed_sub, mObservedSub);
+        final TextView sub = (TextView) holder.findViewById(R.id.stat_observed_sub);
+        if (sub != null) {
+            sub.setVisibility(mObservedSub == null ? View.GONE : View.VISIBLE);
+        }
+        bindStatText(holder, R.id.stat_blocked_value, mBlockedValue);
+        bindStatText(holder, R.id.stat_blocked_caption, mBlockedCaption);
+
         final TrackerBarChartView bars =
                 (TrackerBarChartView) holder.findViewById(R.id.chart_bars);
+        final View skeleton = holder.findViewById(R.id.chart_skeleton);
+        final View readoutRow = holder.findViewById(R.id.chart_readout_row);
+        final View container = holder.findViewById(R.id.chart_container);
         final TextView readout = (TextView) holder.findViewById(R.id.chart_readout);
         final TextView state = (TextView) holder.findViewById(R.id.chart_state);
         final TextView history = (TextView) holder.findViewById(R.id.chart_history);
         final View legend = holder.findViewById(R.id.chart_legend);
 
+        if (readoutRow != null) {
+            readoutRow.setVisibility(mChartable || mReadout != null ? View.VISIBLE : View.GONE);
+        }
+        if (container != null
+                && container.getLayoutParams() instanceof LinearLayout.LayoutParams) {
+            final LinearLayout.LayoutParams lp =
+                    (LinearLayout.LayoutParams) container.getLayoutParams();
+            lp.topMargin = getContext().getResources().getDimensionPixelSize(
+                    mChartable || mReadout != null
+                            ? R.dimen.tracker_space_sm
+                            : R.dimen.tracker_space_lg);
+            container.setLayoutParams(lp);
+        }
         if (readout != null) {
             readout.setText(mReadout);
+            readout.setVisibility(mReadout == null ? View.GONE : View.VISIBLE);
         }
         if (history != null) {
             history.setText(mHistory);
-            history.setVisibility(mHistory == null ? TextView.GONE : TextView.VISIBLE);
+            history.setVisibility(mHistory == null ? View.GONE : View.VISIBLE);
         }
         if (state != null) {
             state.setText(mState);
-            state.setVisibility(mChartable ? TextView.GONE : TextView.VISIBLE);
+        }
+        if (skeleton != null) {
+            skeleton.setVisibility(mChartable ? View.GONE : View.VISIBLE);
         }
         if (legend != null) {
             legend.setVisibility(mChartable ? View.VISIBLE : View.GONE);
@@ -248,4 +292,11 @@ public class TrackerChartPreference extends Preference {
                     }
                 }
             };
+
+    private static void bindStatText(PreferenceViewHolder holder, int id, CharSequence text) {
+        final TextView view = (TextView) holder.findViewById(id);
+        if (view != null) {
+            view.setText(text);
+        }
+    }
 }

@@ -16,6 +16,7 @@
 
 package com.android.settings.tracker;
 
+import android.app.trackershield.TrackerShieldManager;
 import android.content.Context;
 import android.graphics.drawable.GradientDrawable;
 import android.util.AttributeSet;
@@ -27,6 +28,8 @@ import androidx.preference.Preference;
 import androidx.preference.PreferenceViewHolder;
 
 import com.android.settings.R;
+import com.google.android.material.button.MaterialButton;
+import com.google.android.material.button.MaterialButtonToggleGroup;
 import com.google.android.material.color.MaterialColors;
 
 /**
@@ -40,7 +43,10 @@ public class TrackerStatusPreference extends Preference {
     public static final int TONE_ERROR = 2;
 
     private CharSequence mBody;
+    private CharSequence mSummary;
     private int mTone = TONE_NEUTRAL;
+    private int mMode = TrackerShieldManager.MODE_OBSERVE;
+    private TrackerModeSelectorPreference.OnModeSelectedListener mListener;
 
     public TrackerStatusPreference(Context context, AttributeSet attrs) {
         super(context, attrs);
@@ -54,6 +60,47 @@ public class TrackerStatusPreference extends Preference {
         mBody = body;
         mTone = tone;
         notifyChanged();
+    }
+
+    public void setMode(int mode) {
+        if (mMode != mode) {
+            mMode = mode;
+            notifyChanged();
+        }
+    }
+
+    public void setModeSummary(CharSequence summary) {
+        mSummary = summary;
+        notifyChanged();
+    }
+
+    public void setOnModeSelectedListener(
+            TrackerModeSelectorPreference.OnModeSelectedListener listener) {
+        mListener = listener;
+    }
+
+    private static int checkedId(int mode) {
+        switch (mode) {
+            case TrackerShieldManager.MODE_OFF:
+                return R.id.mode_off;
+            case TrackerShieldManager.MODE_BLOCK:
+                return R.id.mode_block;
+            default:
+                return R.id.mode_record;
+        }
+    }
+
+    private void bindModeButton(MaterialButtonToggleGroup group, PreferenceViewHolder holder,
+            int id, int mode) {
+        final MaterialButton button = (MaterialButton) holder.findViewById(id);
+        if (button != null) {
+            button.setOnClickListener(v -> {
+                group.check(checkedId(mMode));
+                if (mListener != null) {
+                    mListener.onModeSelected(mode);
+                }
+            });
+        }
     }
 
     @Override
@@ -117,8 +164,22 @@ public class TrackerStatusPreference extends Preference {
         final GradientDrawable background = new GradientDrawable();
         background.setShape(GradientDrawable.RECTANGLE);
         background.setColor(fill);
-        final float corner = getContext().getResources().getDimension(R.dimen.tracker_card_corner);
+        final float corner = getContext().getResources().getDimension(R.dimen.tracker_radius_card);
         background.setCornerRadius(corner);
         root.setBackground(background);
+
+        final MaterialButtonToggleGroup group =
+                (MaterialButtonToggleGroup) holder.findViewById(R.id.mode_group);
+        if (group != null) {
+            group.check(checkedId(mMode));
+            bindModeButton(group, holder, R.id.mode_off, TrackerShieldManager.MODE_OFF);
+            bindModeButton(group, holder, R.id.mode_record, TrackerShieldManager.MODE_OBSERVE);
+            bindModeButton(group, holder, R.id.mode_block, TrackerShieldManager.MODE_BLOCK);
+        }
+        final TextView summary = (TextView) holder.findViewById(R.id.mode_summary);
+        if (summary != null) {
+            summary.setText(mSummary);
+            summary.setVisibility(mSummary == null ? View.GONE : View.VISIBLE);
+        }
     }
 }

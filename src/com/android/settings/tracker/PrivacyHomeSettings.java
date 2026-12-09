@@ -63,9 +63,7 @@ import java.util.function.IntConsumer;
 /** What the network filter is doing, what it saw, and one list of apps. */
 public class PrivacyHomeSettings extends DashboardFragment {
     private static final String KEY_STATUS = "status";
-    private static final String KEY_MODE = "mode";
     private static final String KEY_PERIOD = "period";
-    private static final String KEY_STATS = "stats";
     private static final String KEY_CHART = "chart";
     private static final String KEY_FILTER = "filter";
     private static final String KEY_APPS = "apps";
@@ -182,10 +180,9 @@ public class PrivacyHomeSettings extends DashboardFragment {
     }
 
     private void bindMode() {
-        final Preference preference = findPreference(KEY_MODE);
-        if (preference instanceof TrackerModeSelectorPreference) {
-            ((TrackerModeSelectorPreference) preference)
-                    .setOnModeSelectedListener(this::onModeSelected);
+        final TrackerStatusPreference status = findPreference(KEY_STATUS);
+        if (status != null) {
+            status.setOnModeSelectedListener(this::onModeSelected);
         }
     }
 
@@ -237,11 +234,10 @@ public class PrivacyHomeSettings extends DashboardFragment {
     private void refresh() {
         final TrackerShieldManager manager = TrackerShieldManager.getInstance();
         final TrackerStatusPreference status = findPreference(KEY_STATUS);
-        final TrackerStatsPreference stats = findPreference(KEY_STATS);
         final TrackerChartPreference chart = findPreference(KEY_CHART);
         final FooterPreference footer = findPreference(KEY_FOOTER);
         final PreferenceCategory apps = findPreference(KEY_APPS);
-        if (status == null || stats == null || chart == null || apps == null) {
+        if (status == null || chart == null || apps == null) {
             return;
         }
         if (footer != null) {
@@ -264,20 +260,18 @@ public class PrivacyHomeSettings extends DashboardFragment {
             final TrackerTotals totals = manager.getTotals(periodDays);
             final TrackerDayTotal[] series = manager.getDailySeries(periodDays);
             final List<Row> rows = buildRows(manager, filter, periodDays);
-            final CharSequence sectionTitle = sectionTitle(filter, periodDays);
             mWork.post(activity, generation, () -> {
                 if (!isAdded()) {
                     return;
                 }
                 bindStatus(status, state);
-                bindModeSelector(state);
                 if (!state.applied && isApplying()) {
                     scheduleFollowUp(APPLY_GRACE_MS + 100L);
                 }
-                bindStats(stats, totals, state, periodDays);
+                bindStats(chart, totals);
                 chart.setPeriodValue(mPeriod);
                 bindChart(chart, series, totals, periodDays, state);
-                apps.setTitle(sectionTitle);
+                apps.setTitle(R.string.privacy_home_apps_title);
                 for (Preference row : mRowPreferences) {
                     apps.removePreference(row);
                 }
@@ -349,26 +343,20 @@ public class PrivacyHomeSettings extends DashboardFragment {
             tone = TrackerStatusPreference.TONE_NEUTRAL;
         }
         status.setStatus(getString(title), getString(body), tone);
+        status.setMode(mode);
+        final int summaryRes = mode == TrackerShieldManager.MODE_OFF
+                ? R.string.privacy_home_mode_summary_off
+                : mode == TrackerShieldManager.MODE_BLOCK
+                        ? R.string.privacy_home_mode_summary_block
+                        : R.string.privacy_home_mode_summary_record;
+        status.setModeSummary(getString(summaryRes));
     }
 
-    private void bindModeSelector(TrackerEffectiveState state) {
-        final Preference preference = findPreference(KEY_MODE);
-        if (preference instanceof TrackerModeSelectorPreference) {
-            // The banner already says what the current mode does, so the selector only holds
-            // the choice and no second sentence.
-            ((TrackerModeSelectorPreference) preference).setMode(state.mode);
-            ((TrackerModeSelectorPreference) preference).setSummaryVisible(false);
-        }
-    }
-
-    private void bindStats(TrackerStatsPreference stats, TrackerTotals totals,
-            TrackerEffectiveState state, int periodDays) {
-        final CharSequence caption = getString(R.string.privacy_home_stats_observed,
-                String.valueOf(periodDays));
-        // "from 4 apps" belongs under the lookups tile: it describes who, not how many.
+    private void bindStats(TrackerChartPreference chart, TrackerTotals totals) {
+        final CharSequence caption = getString(R.string.privacy_home_stats_observed);
         final CharSequence apps = totals.observed > 0
                 ? quantity(R.plurals.privacy_home_from_apps, totals.apps) : null;
-        stats.setStats(count(totals.observed), caption, apps, count(totals.blocked),
+        chart.setStats(count(totals.observed), caption, apps, count(totals.blocked),
                 getString(R.string.privacy_home_stats_blocked));
     }
 
@@ -448,11 +436,13 @@ public class PrivacyHomeSettings extends DashboardFragment {
             }
         }
 
-        final CharSequence peak = peakValue > 0
+        final int recordedDays = seen.size();
+        final boolean chartable = recordedDays >= MIN_CHART_DAYS && count > 0;
+        final CharSequence peak = chartable && peakValue > 0
                 ? quantityPlural(R.plurals.privacy_home_chart_peak, peakValue,
                         touched.format(millisOfDay(oldest + (first + peakIndex) * bucketDays)),
                         count(peakValue))
-                : getString(R.string.privacy_home_empty);
+                : null;
         // The range lives in the caption, so the axis can stay short.
         final CharSequence history;
         if (count == 0) {
@@ -461,12 +451,10 @@ public class PrivacyHomeSettings extends DashboardFragment {
             final String from = dayMonth.format(millisOfDay(oldest + first * bucketDays));
             final String to = dayMonth.format(millisOfDay(oldest + (buckets - 1) * bucketDays));
             history = first > 0
-                    ? getString(R.string.privacy_home_chart_range_since, from, to, from)
+                    ? getString(R.string.privacy_home_chart_range_since, from)
                     : getString(R.string.privacy_home_chart_range, from, to);
         }
 
-        final int recordedDays = seen.size();
-        final boolean chartable = recordedDays >= MIN_CHART_DAYS && count > 0;
         final CharSequence tooEarly = chartable ? null
                 : quantityPlural(R.plurals.privacy_home_chart_too_early, recordedDays,
                         count(recordedDays));
@@ -669,22 +657,6 @@ public class PrivacyHomeSettings extends DashboardFragment {
                     .measured(totals.get(packageName)[0]));
         }
         return rows;
-    }
-
-    private CharSequence sectionTitle(int filter, int periodDays) {
-        // Each tab states the window it actually reads, which is not the chart period.
-        final String days = String.valueOf(filter == FILTER_CHANGED ? CHANGED_DAYS
-                : filter == FILTER_ACCESS ? ACCESS_DAYS : periodDays);
-        switch (filter) {
-            case FILTER_BLOCKED:
-                return text(R.string.privacy_home_list_blocked, days);
-            case FILTER_CHANGED:
-                return text(R.string.privacy_home_list_changed, days);
-            case FILTER_ACCESS:
-                return text(R.string.privacy_home_list_access, days);
-            default:
-                return text(R.string.privacy_home_list_all, days);
-        }
     }
 
     private int emptyFor(int filter) {

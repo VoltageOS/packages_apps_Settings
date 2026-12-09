@@ -14,52 +14,130 @@
      limitations under the License.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
     android:id="@+id/tracker_status_root"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:gravity="center_vertical"
-    android:orientation="horizontal"
-    android:paddingLeft="16dp"
-    android:paddingTop="12dp"
-    android:paddingRight="16dp"
-    android:paddingBottom="12dp">
-
-    <FrameLayout
-        android:id="@+id/tracker_status_icon_circle"
-        android:layout_width="40dp"
-        android:layout_height="40dp">
-
-        <ImageView
-            android:id="@+id/tracker_status_icon"
-            android:layout_width="22dp"
-            android:layout_height="22dp"
-            android:layout_gravity="center"
-            android:importantForAccessibility="no" />
-    </FrameLayout>
+    android:orientation="vertical"
+    android:padding="@dimen/tracker_space_lg">
 
     <LinearLayout
-        android:layout_width="0dp"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginStart="12dp"
-        android:layout_weight="1"
-        android:orientation="vertical">
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
 
-        <TextView
-            android:id="@+id/tracker_status_title"
-            style="@style/TextAppearance.SettingsLib.BodyLarge.Emphasized"
-            android:layout_width="match_parent"
+        <FrameLayout
+            android:id="@+id/tracker_status_icon_circle"
+            android:layout_width="@dimen/tracker_app_icon_size"
+            android:layout_height="@dimen/tracker_app_icon_size">
+
+            <ImageView
+                android:id="@+id/tracker_status_icon"
+                android:layout_width="22dp"
+                android:layout_height="22dp"
+                android:layout_gravity="center"
+                android:importantForAccessibility="no" />
+        </FrameLayout>
+
+        <LinearLayout
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_marginStart="@dimen/tracker_space_md"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tracker_status_title"
+                style="@style/TextAppearance.SettingsLib.BodyLarge.Emphasized"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="@color/settingslib_materialColorOnSurface" />
+
+            <TextView
+                android:id="@+id/tracker_status_body"
+                style="@style/TextAppearance.SettingsLib.BodyMedium"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="end"
+                android:maxLines="2"
+                android:textColor="@color/settingslib_materialColorOnSurfaceVariant" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <com.google.android.material.button.MaterialButtonToggleGroup
+        android:id="@+id/mode_group"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/tracker_space_lg"
+        android:minHeight="@dimen/tracker_touch_target_min"
+        android:theme="@style/Theme.Material3.DynamicColors.DayNight"
+        app:selectionRequired="true"
+        app:singleSelection="true">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/mode_off"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:ellipsize="end"
             android:maxLines="1"
-            android:textColor="@color/settingslib_materialColorOnSurface" />
+            android:minHeight="@dimen/tracker_segmented_min_height"
+            android:paddingStart="@dimen/tracker_space_md"
+            android:paddingEnd="@dimen/tracker_space_md"
+            android:text="@string/privacy_home_mode_off"
+            android:textAllCaps="false"
+            android:textColor="@color/tracker_toggle_text"
+            android:textSize="14sp"
+            app:backgroundTint="@color/tracker_toggle_bg"
+            app:strokeWidth="@dimen/tracker_outline_width" />
 
-        <TextView
-            android:id="@+id/tracker_status_body"
-            style="@style/TextAppearance.SettingsLib.BodyMedium"
-            android:layout_width="match_parent"
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/mode_record"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
+            android:layout_weight="1"
             android:ellipsize="end"
-            android:maxLines="2"
-            android:textColor="@color/settingslib_materialColorOnSurfaceVariant" />
-    </LinearLayout>
+            android:maxLines="1"
+            android:minHeight="@dimen/tracker_segmented_min_height"
+            android:paddingStart="@dimen/tracker_space_md"
+            android:paddingEnd="@dimen/tracker_space_md"
+            android:text="@string/privacy_home_mode_record"
+            android:textAllCaps="false"
+            android:textColor="@color/tracker_toggle_text"
+            android:textSize="14sp"
+            app:backgroundTint="@color/tracker_toggle_bg"
+            app:strokeWidth="@dimen/tracker_outline_width" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/mode_block"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:minHeight="@dimen/tracker_segmented_min_height"
+            android:paddingStart="@dimen/tracker_space_md"
+            android:paddingEnd="@dimen/tracker_space_md"
+            android:text="@string/privacy_home_mode_block"
+            android:textAllCaps="false"
+            android:textColor="@color/tracker_toggle_text"
+            android:textSize="14sp"
+            app:backgroundTint="@color/tracker_toggle_bg"
+            app:strokeWidth="@dimen/tracker_outline_width" />
+    </com.google.android.material.button.MaterialButtonToggleGroup>
+
+    <TextView
+        android:id="@+id/mode_summary"
+        style="@style/TextAppearance.SettingsLib.BodyMedium"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/tracker_space_sm"
+        android:textColor="@color/settingslib_materialColorOnSurfaceVariant"
+        android:visibility="gone" />
 </LinearLayout>
