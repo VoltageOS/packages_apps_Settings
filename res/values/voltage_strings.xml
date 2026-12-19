@@ -342,7 +342,7 @@ When the screen is off, the torch can be enabled with one of the following key c
     <string name="search_menu">Search apps</string>
     <string name="show_system_apps">Show system apps</string>
     <string name="per_app_rotation_global_switch_title">Force app rotation control</string>
-    <string name="per_app_rotation_global_switch_summary">Force this device to respect per-app rotation settings. Required on tablets and large-screen devices.</string>
+    <string name="per_app_rotation_global_switch_summary">Enable per-app rotation settings. Turn this on for the per-app rotation choices below to take effect.</string>
 
     <!-- Wake on plug -->
     <string name="wake_when_plugged_or_unplugged_title">Wake on plug</string>

@@ -16,7 +16,6 @@
 package com.android.settings.display;
 
 import android.content.Context;
-import android.content.res.Configuration;
 import android.provider.Settings;
 import com.android.settings.R;
 import com.android.settings.core.TogglePreferenceController;
@@ -29,10 +28,9 @@ public class PerAppRotationGlobalSwitchController extends TogglePreferenceContro
 
     @Override
     public int getAvailabilityStatus() {
-        Configuration config = mContext.getResources().getConfiguration();
-        int screenLayout = config.screenLayout & Configuration.SCREENLAYOUT_SIZE_MASK;
-        boolean isLargeScreen = screenLayout >= Configuration.SCREENLAYOUT_SIZE_LARGE;
-        return isLargeScreen ? AVAILABLE : CONDITIONALLY_UNAVAILABLE;
+        // Per-app rotation is gated by this switch in the framework
+        // (DisplayRotation#mPerAppRotationEnabled) on every device, so always show it.
+        return AVAILABLE;
     }
 
     @Override
